@@ -9,7 +9,7 @@ const skillCards = [
   },
   {
     title: "ML / AI",
-    items: ["PyTorch", "TensorFlow", "XGBoost", "Scikit-learn", "SHAP", "LangGraph / LangChain", "TensorRT / ONNX", "Core ML", "MCP"],
+    items: ["PyTorch", "TensorFlow", "XGBoost", "Scikit-learn", "SHAP", "LangGraph / LangChain", "TensorRT / ONNX", "OpenCV", "Core ML", "MCP"],
   },
   {
     title: "Frameworks",

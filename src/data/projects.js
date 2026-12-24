@@ -2,17 +2,18 @@
 // INITIAL_COUNT entries show by default, the rest sit behind "Show all".
 
 export const featured = {
-  tag: "ML · Data Engineering · F1",
-  title: "F1 Analytics Dashboard",
+  tag: "Client Work · Trade Policy · Live",
+  title: "PNWER Trade & Tariffs",
   description:
-    "End-to-end race prediction and telemetry platform trained on 500K+ data points across 10+ seasons and 70+ engineered features. XGBoost and TensorFlow models feed a React and D3.js dashboard and a FastF1-powered live race replay.",
-  tech: ["XGBoost", "TensorFlow", "Spark", "D3.js", "FastF1", "React"],
-  github: "https://github.com/vatsalp2008/f1-analytics-dashboard",
+    "Public-data trade and tariff explorer for PNWER, a nonprofit linking 10 U.S. states and Canadian provinces. Primary builder on a 6-person team (21 of 22 hand-written commits): a map dashboard with USMCA scenarios, 360 printable fact sheets, and a daily data refresh that won't publish figures that don't reconcile. Handed over in December 2026, it now runs at trade.pnwer.org, embedded on pnwer.org.",
+  tech: ["React 19", "TypeScript", "D3.js", "pandas", "GitHub Actions", "Cloudflare Pages"],
+  link: "https://trade.pnwer.org",
+  linkLabel: "Visit live site",
   metrics: [
-    { value: 73,  suffix: "%",  label: "Podium prediction accuracy" },
-    { value: 3.2, suffix: "s",  label: "Mean absolute lap error" },
-    { value: 500, suffix: "K+", label: "Historical data points" },
-    { value: 70,  suffix: "+",  label: "Engineered features" },
+    { value: 360, suffix: "", label: "Two-page fact sheets, auto-generated" },
+    { value: 25,  suffix: "", label: "Cross-border trade corridors" },
+    { value: 9,   suffix: "", label: "Official statistical sources" },
+    { value: 70,  suffix: "", label: "Tests run on every pull request" },
   ],
 };
 
@@ -22,35 +23,42 @@ export const openSource = [
     meta: "Ruby · ~9k★",
     title: "Fixed an integer-umask crash in every Chef resource",
     desc: "Picked from ~200 triaged issues: any integer umask crashed a resource before it could converge, a bug open for 3.5 years. Fixed it and a second defect in the same method that hid the real error, added 4 regression tests, and carried the fix through a contested review by citing existing in-repo precedent.",
-    facts: ["Shipped in v19.4.22", "CI green on 13 platforms", "PR #16260"],
+    facts: ["In stable release 19.4.46", "CI green on 13 platforms", "PR #16260"],
     link: "https://github.com/chef/chef/pull/16260",
   },
   {
     repo: "spiceai/spiceai",
     meta: "Rust · 3k★",
-    title: "Fixed a silent wrong-results bug in a Rust query engine",
-    desc: "LIMIT over a partitioned dataset returned zero rows instead of three because of swapped skip and fetch values. Fixed with a one-line change plus 2 regression tests. Also filed the decimal-overflow bug report that led to a 2,200-line correctness fix by the project's CEO.",
-    facts: ["PR #13507", "4 issues filed", "2,299 tests passing"],
-    link: "https://github.com/spiceai/spiceai/pull/13507",
+    title: "Fixed silent wrong-results bugs in a Rust query engine",
+    desc: "Three PRs merged. LIMIT over a partitioned dataset returned zero rows instead of three (fix released in Spice v2.3.0), and an OR filter spanning two partition expressions silently returned the whole table; the third fixed the contributor checklist. Also filed the decimal-overflow bug report that led to a 2,200-line correctness fix by the project's CEO.",
+    facts: ["3 PRs merged", "Released in v2.3.0", "4 of 4 issues fixed"],
+    link: "https://github.com/spiceai/spiceai/pulls?q=is%3Apr+author%3Avatsalp2008+is%3Amerged",
+    linkLabel: "View PRs",
   },
 ];
 
 export const projects = [
-  {
-    tag: "Client Work · Data Platform",
-    title: "PNWER Trade & Tariffs",
-    status: "In progress",
-    desc: "Public-data trade and tariff explorer for PNWER, a nonprofit linking 10 U.S. states and Canadian provinces. Primary builder of the site on a 6-person team: a map-driven dashboard with USMCA scenarios, 360 auto-generated fact sheets, and a daily GitHub Actions pipeline that blocks publishing when figures don't reconcile.",
-    pills: ["React", "TypeScript", "D3.js", "pandas"],
-    link: "https://pnwer-trade-tariffs.vercel.app",
-    linkLabel: "Live site",
-  },
   {
     tag: "Real-time Streaming",
     title: "PulseTrader",
     desc: "Streaming pipeline pushing 10K trade events/sec through Kafka and three exactly-once Flink jobs for VWAP windows and anomaly detection. TimescaleDB serves real-time queries in under 100ms, with BigQuery for history.",
     pills: ["Kafka", "Flink", "TimescaleDB"],
     link: "https://github.com/vatsalp2008/PulseTrader",
+  },
+  {
+    tag: "AI Research · LLM Agents",
+    title: "FORUM",
+    status: "In progress",
+    desc: "Panels of 12 census-grounded AI voters read the official ballot packet, deliberate in LangGraph, and vote on real ballot measures, scored blind against the results. Running a pre-registered blind test on 152 measures across 39 states on H200 GPUs; the failed v0.3 test is published too. 580 tests.",
+    pills: ["Python", "LangGraph", "Ollama", "Slurm"],
+    link: "https://github.com/vatsalp2008/Forum",
+  },
+  {
+    tag: "Computer Vision · AR",
+    title: "Deskscope",
+    desc: "C++17 desk vision system comparing hand-built shape features, a ResNet18 embedding, and a fine-tuned CNN on the same objects: 95.4%, 96.7%, and 97.5% accuracy, with shape features over 1,000x faster. Adds calibrated AR with depth-aware occlusion from Depth Anything V2. 238 GoogleTest tests.",
+    pills: ["C++17", "OpenCV", "ONNX Runtime"],
+    link: "https://github.com/vatsalp2008/Deskscope",
   },
   {
     tag: "Computer Vision · WebGL",
@@ -60,11 +68,11 @@ export const projects = [
     link: "https://github.com/vatsalp2008/Afterglow",
   },
   {
-    tag: "Microservices",
-    title: "E-commerce Platform",
-    desc: "9-service event-driven platform (one in Go) with choreography-based Sagas, a transactional outbox over Kafka, and database-per-service isolation. AWS infra provisioned with Terraform; Prometheus, Grafana, and Sentry for observability.",
-    pills: ["Java", "Go", "Kafka", "Terraform"],
-    link: "https://github.com/vatsalp2008/E-commerce-Platform",
+    tag: "Voice AI · LLM Evals",
+    title: "EchoCoach",
+    desc: "Voice-driven interview coach built solo in a 6-day hackathon with Whisper, ElevenLabs, and Claude. Later added an LLM-as-judge eval harness with significance testing, LoRA fine-tuning, and fp16/INT8/INT4 serving benchmarks.",
+    pills: ["Python", "FastAPI", "Claude API"],
+    link: "https://github.com/vatsalp2008/EchoCoach",
   },
   {
     tag: "AV Perception",
@@ -74,19 +82,28 @@ export const projects = [
     link: "https://github.com/vatsalp2008/PerceptNet",
   },
   {
-    tag: "Voice AI · LLM Evals",
-    title: "EchoCoach",
-    desc: "Voice-driven interview coach built solo in a 6-day hackathon with Whisper, ElevenLabs, and Claude. Later added an LLM-as-judge eval harness with significance testing, LoRA fine-tuning, and fp16/INT8/INT4 serving benchmarks.",
-    pills: ["Python", "FastAPI", "Claude API"],
-    link: "https://github.com/vatsalp2008/EchoCoach",
-  },
-  {
     tag: "Experimentation Platform",
     title: "ExperimentIQ",
     desc: "A/B testing and causal inference platform over 10M+ simulated events, with consistent-hash variant assignment, a 3-tier dbt layer over DuckDB and Snowflake, and a stats engine covering CUPED, sequential testing, DiD, and PSM. Metric computation went from 45s to 0.8s.",
     pills: ["dbt", "Snowflake", "FastAPI"],
     link: "https://github.com/vatsalp2008/ExperimentIQ",
   },
+  {
+    tag: "Microservices",
+    title: "E-commerce Platform",
+    desc: "9-service event-driven platform (one in Go) with choreography-based Sagas, a transactional outbox over Kafka, and database-per-service isolation. AWS infra provisioned with Terraform; Prometheus, Grafana, and Sentry for observability.",
+    pills: ["Java", "Go", "Kafka", "Terraform"],
+    link: "https://github.com/vatsalp2008/E-commerce-Platform",
+  },
+  {
+    tag: "ML · Data Engineering · F1",
+    title: "F1 Analytics Dashboard",
+    desc: "Race prediction and telemetry platform: XGBoost and TensorFlow models reach 73% podium accuracy and a 3.2s lap-time MAE across 500K+ data points from 10+ seasons, feeding a React and D3.js dashboard and a FastF1 live race replay.",
+    pills: ["XGBoost", "TensorFlow", "Spark", "D3.js"],
+    link: "https://github.com/vatsalp2008/f1-analytics-dashboard",
+  },
+
+  // ── Behind "Show all" ──
   {
     tag: "Agentic AI",
     title: "theManager",
@@ -101,8 +118,6 @@ export const projects = [
     pills: ["Swift", "SwiftUI", "Core ML"],
     link: "https://github.com/vatsalp2008/Wardrobe",
   },
-
-  // ── Behind "Show all" ──
   {
     tag: "Agentic Platform",
     title: "SWARM",
@@ -130,13 +145,6 @@ export const projects = [
     desc: "High-performance messaging system with real-time WebSocket communication, async JPA persistence, and thread-safe concurrent ops. Includes p99 latency testing and 50-message history replay.",
     pills: ["Java 21", "Spring Boot", "WebSocket"],
     link: "https://github.com/vatsalp2008/StreamLine-Distributed-Messaging-Engine",
-  },
-  {
-    tag: "Civic Tech Research",
-    title: "FORUM",
-    desc: "Multi-agent civic deliberation simulator. Census-grounded synthetic personas run Fishkin's Deliberative Polling protocol in LangGraph, backtested against resolved Washington ballot measures.",
-    pills: ["Python", "LangGraph", "DuckDB"],
-    link: "https://github.com/vatsalp2008/Forum",
   },
   {
     tag: "AI · PWA",

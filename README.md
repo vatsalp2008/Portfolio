@@ -23,7 +23,7 @@ A warm, editorial-minimalist portfolio for **Vatsal Patel**, MS Computer Science
 - **Marquee** — looping strip of technologies
 - **About** — bio + a two-group experience timeline (Industry / Academia & Volunteering)
 - **Skills** — Languages, ML/AI, Frameworks, Data & Infra
-- **Work** — featured F1 Analytics Dashboard with animated metrics, an Open source strip (merged chef/chef and Spice.ai PRs), and a curated project grid led by the PNWER Trade & Tariffs client project, with a Show all toggle
+- **Work** — featured PNWER Trade & Tariffs client project (live at trade.pnwer.org) with animated metrics, an Open source strip (merged chef/chef and Spice.ai PRs), and a curated project grid with a Show all toggle
 - **Contact** — email, LinkedIn, GitHub
 
 ## Tech Stack

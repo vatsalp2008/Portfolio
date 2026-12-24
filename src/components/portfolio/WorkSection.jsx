@@ -34,7 +34,7 @@ export default function WorkSection() {
 
       {/* Featured card */}
       <motion.a
-        href={featured.github}
+        href={featured.link}
         target="_blank"
         rel="noopener noreferrer"
         initial={{ opacity: 0, y: 24 }}
@@ -60,7 +60,7 @@ export default function WorkSection() {
             ))}
           </div>
           <span className="text-sm font-medium text-[#111111] underline underline-offset-[3px] w-fit">
-            View project ↗
+            {featured.linkLabel ?? "View project"} ↗
           </span>
         </div>
 
@@ -117,7 +117,7 @@ export default function WorkSection() {
                   </span>
                 ))}
               </div>
-              <span className="text-xs font-medium text-terra whitespace-nowrap">View PR ↗</span>
+              <span className="text-xs font-medium text-terra whitespace-nowrap">{c.linkLabel ?? "View PR"} ↗</span>
             </div>
           </motion.a>
         ))}

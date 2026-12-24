@@ -85,7 +85,7 @@ export default function HeroSection() {
         {/* availability badge */}
         <div className="inline-flex items-center gap-[9px] bg-white/70 backdrop-blur border border-warm rounded-[30px] px-4 py-[7px] w-fit text-[13px] text-[#444444] animate-rise-in">
           <span className="w-2 h-2 rounded-full bg-[#4CAF50] flex-shrink-0" />
-          Open to Spring 2027 co-ops
+          Open to Spring & Summer 2027 roles
         </div>
 
         {/* eyebrow */}

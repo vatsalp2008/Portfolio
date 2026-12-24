@@ -17,7 +17,7 @@ const industry = [
 
 const other = [
   {
-    role: "Event Assistant",
+    role: "Operations Assistant",
     company: "Northeastern University, Seattle Campus",
     date: "May 2026 – present",
   },
@@ -89,9 +89,9 @@ export default function AboutSection() {
               I'm an MS CS student at Northeastern University's Khoury College in Seattle,
               originally from Mumbai. My work sits at the intersection of systems, machine
               learning, and product. I like building things that have both technical depth
-              and clear utility. This fall I'm building a cross-border trade and tariff
-              explorer for PNWER, a U.S.–Canada nonprofit, and contributing to open source,
-              with fixes merged into Chef Infra and Spice.ai.
+              and clear utility. This fall I built a trade and tariff explorer that PNWER,
+              a U.S.–Canada nonprofit, now runs on its own site, and I've had four pull
+              requests merged into Chef Infra and Spice.ai.
             </p>
             <p>
               Outside code, I follow Formula 1 obsessively, which has shaped how I think
