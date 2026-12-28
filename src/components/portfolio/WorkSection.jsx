@@ -1,15 +1,62 @@
-import React, { useRef, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import CountUp from "../../reactbits/CountUp";
 import SpotlightCard from "../../reactbits/SpotlightCard";
 import { featured, openSource, projects } from "../../data/projects";
+import { useFestive } from "../../festive/useFestive";
 
 const INITIAL_COUNT = 9;
+const UNWRAPPED_KEY = "festive-unwrapped";
+const loadGiftWrap = () => import("../../festive/GiftWrap");
+const GiftWrap = lazy(loadGiftWrap);
+
+function readUnwrapped() {
+  try {
+    return new Set(JSON.parse(sessionStorage.getItem(UNWRAPPED_KEY) || "[]"));
+  } catch {
+    return new Set();
+  }
+}
 
 export default function WorkSection() {
   const [showAll, setShowAll] = useState(false);
   const gridRef = useRef(null);
   const visible = showAll ? projects : projects.slice(0, INITIAL_COUNT);
+
+  // Festive mode: the projects behind "Show all" arrive gift-wrapped.
+  const { enabled: festive, reducedMotion } = useFestive();
+  const [unwrapped, setUnwrapped] = useState(readUnwrapped);
+  const [opening, setOpening] = useState(() => new Map()); // title -> stagger delay (s)
+  const isWrapped = (p, i) => festive && i >= INITIAL_COUNT && !unwrapped.has(p.title);
+  const stillWrapped = projects.slice(INITIAL_COUNT).filter((p) => !unwrapped.has(p.title));
+
+  useEffect(() => {
+    if (festive) loadGiftWrap(); // fetch early so wraps are ready when "Show all" opens
+  }, [festive]);
+
+  const startUnwrap = (titles) =>
+    setOpening((prev) => {
+      const next = new Map(prev);
+      titles.forEach((title, k) => !next.has(title) && next.set(title, k * 0.07));
+      return next;
+    });
+
+  const finishUnwrap = useCallback((title) => {
+    setUnwrapped((prev) => {
+      const next = new Set(prev).add(title);
+      try {
+        sessionStorage.setItem(UNWRAPPED_KEY, JSON.stringify([...next]));
+      } catch {
+        // Storage blocked: unwrapping just won't be remembered.
+      }
+      return next;
+    });
+    setOpening((prev) => {
+      const next = new Map(prev);
+      next.delete(title);
+      return next;
+    });
+  }, []);
 
   const toggleShowAll = () => {
     if (showAll) gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -42,6 +89,8 @@ export default function WorkSection() {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
         className="block bg-white border border-warm rounded-2xl grid md:grid-cols-2 overflow-hidden mb-3 hover:border-terra transition-colors duration-200"
+        data-snow-surface
+        data-snow-radius="16"
       >
         {/* Left */}
         <div className="p-10 md:border-r border-warm flex flex-col">
@@ -95,6 +144,8 @@ export default function WorkSection() {
             transition={{ duration: 0.5, delay: i * 0.07 }}
             viewport={{ once: true }}
             className="bg-white border border-warm rounded-2xl p-8 flex flex-col hover:border-terra transition-colors duration-200"
+            data-snow-surface
+            data-snow-radius="16"
           >
             <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
               <p className="text-[11px] font-medium uppercase tracking-[0.09em] text-terra">
@@ -125,17 +176,26 @@ export default function WorkSection() {
 
       {/* Project grid */}
       <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 scroll-mt-24">
-        {visible.map((p, i) => (
-          <motion.a
+        {visible.map((p, i) => {
+          const wrapped = isWrapped(p, i);
+          return (
+          <motion.div
             key={p.title}
-            href={p.link}
-            target="_blank"
-            rel="noopener noreferrer"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: Math.min(i % INITIAL_COUNT, 5) * 0.07 }}
             viewport={{ once: true }}
+            className="relative h-full"
+            data-snow-surface
+            data-snow-radius="16"
+          >
+          <a
+            href={p.link}
+            target="_blank"
+            rel="noopener noreferrer"
             className="block h-full"
+            tabIndex={wrapped ? -1 : undefined}
+            aria-hidden={wrapped || undefined}
           >
             <SpotlightCard
               className="h-full flex flex-col gap-[10px] transition-shadow duration-200 hover:shadow-[0_4px_20px_rgba(0,0,0,0.07)]"
@@ -166,13 +226,28 @@ export default function WorkSection() {
                 </span>
               </div>
             </SpotlightCard>
-          </motion.a>
-        ))}
+          </a>
+          {wrapped && (
+            <Suspense fallback={<div className="absolute inset-0 z-10 rounded-2xl bg-[#C9A27E]" />}>
+              <GiftWrap
+                title={p.title}
+                tag={p.tag}
+                opening={opening.has(p.title)}
+                delay={opening.get(p.title) ?? 0}
+                reducedMotion={reducedMotion}
+                onUnwrap={() => startUnwrap([p.title])}
+                onDone={() => finishUnwrap(p.title)}
+              />
+            </Suspense>
+          )}
+          </motion.div>
+          );
+        })}
       </div>
 
       {/* Show all toggle */}
       {projects.length > INITIAL_COUNT && (
-        <div className="flex justify-center mt-8">
+        <div className="flex justify-center flex-wrap gap-3 mt-8">
           <button
             type="button"
             onClick={toggleShowAll}
@@ -181,6 +256,15 @@ export default function WorkSection() {
           >
             {showAll ? "Show fewer" : `Show all ${projects.length} projects`}
           </button>
+          {festive && showAll && stillWrapped.length > 0 && (
+            <button
+              type="button"
+              onClick={() => startUnwrap(stillWrapped.map((p) => p.title))}
+              className="bg-terra text-white px-7 py-3 rounded-[30px] text-sm font-medium hover:opacity-85 transition-opacity duration-200"
+            >
+              Unwrap all {stillWrapped.length} 🎁
+            </button>
+          )}
         </div>
       )}
     </section>

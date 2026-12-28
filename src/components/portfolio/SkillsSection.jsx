@@ -36,6 +36,8 @@ export default function SkillsSection() {
             transition={{ duration: 0.5, delay: i * 0.08 }}
             viewport={{ once: true }}
             className="h-full"
+            data-snow-surface
+            data-snow-radius="16"
           >
             <SpotlightCard className="h-full" spotlightColor="rgba(196, 118, 58, 0.18)">
               <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-terra mb-[18px]">

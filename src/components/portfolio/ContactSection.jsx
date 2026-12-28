@@ -59,6 +59,8 @@ export default function ContactSection() {
               transition={{ duration: 0.4, delay: i * 0.07 }}
               viewport={{ once: true }}
               className="block"
+              data-snow-surface
+              data-snow-radius="12"
             >
               <GlareHover
                 width="100%"

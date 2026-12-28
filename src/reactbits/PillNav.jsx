@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import './PillNav.css';
+
+// Festive-mode fairy lights load only while festive mode is on.
+const FairyLights = lazy(() => import('../festive/FairyLights'));
 
 // Local shim — this portfolio uses hash anchors, not react-router.
 const Link = ({ to, children, ...rest }) => (
@@ -21,7 +24,9 @@ const PillNav = ({
   hoveredPillTextColor = '#120F17',
   pillTextColor,
   onMobileMenuClick,
-  initialLoadAnimation = true
+  initialLoadAnimation = true,
+  festive = false,
+  reducedMotion = false
 }) => {
   const resolvedPillTextColor = pillTextColor ?? baseColor;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -34,6 +39,8 @@ const PillNav = ({
   const mobileMenuRef = useRef(null);
   const navItemsRef = useRef(null);
   const logoRef = useRef(null);
+  const navRef = useRef(null);
+  const listRef = useRef(null);
 
   useEffect(() => {
     const layout = () => {
@@ -238,7 +245,12 @@ const PillNav = ({
 
   return (
     <div className="pill-nav-container">
-      <nav className={`pill-nav ${className}`} aria-label="Primary" style={cssVars}>
+      <nav
+        ref={navRef}
+        className={`pill-nav ${festive ? 'pill-nav--festive' : ''} ${className}`}
+        aria-label="Primary"
+        style={festive ? { ...cssVars, position: 'relative' } : cssVars}
+      >
         {isRouterLink(items?.[0]?.href) ? (
           <Link
             className="pill-logo"
@@ -266,8 +278,8 @@ const PillNav = ({
           </a>
         )}
 
-        <div className="pill-nav-items desktop-only" ref={navItemsRef}>
-          <ul className="pill-list" role="menubar">
+        <div className="pill-nav-items desktop-only" ref={navItemsRef} data-snow-surface data-snow-radius="21">
+          <ul className="pill-list" role="menubar" ref={listRef}>
             {items.map((item, i) => (
               <li key={item.href || `item-${i}`} role="none">
                 {isRouterLink(item.href) ? (
@@ -331,6 +343,19 @@ const PillNav = ({
           <span className="hamburger-line" />
           <span className="hamburger-line" />
         </button>
+
+        {festive && (
+          <Suspense fallback={null}>
+            <FairyLights
+              navRef={navRef}
+              listRef={listRef}
+              logoRef={logoRef}
+              buttonRef={hamburgerRef}
+              activeIndex={items.findIndex(item => item.href === activeHref)}
+              reducedMotion={reducedMotion}
+            />
+          </Suspense>
+        )}
       </nav>
 
       <div className="mobile-menu-popover mobile-only" ref={mobileMenuRef} style={cssVars}>

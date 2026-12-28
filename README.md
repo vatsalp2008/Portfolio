@@ -25,6 +25,7 @@ A warm, editorial-minimalist portfolio for **Vatsal Patel**, MS Computer Science
 - **Skills** — Languages, ML/AI, Frameworks, Data & Infra
 - **Work** — featured PNWER Trade & Tariffs client project (live at trade.pnwer.org) with animated metrics, an Open source strip (merged chef/chef and Spice.ai PRs), and a curated project grid with a Show all toggle
 - **Contact** — email, LinkedIn, GitHub
+- **Festive mode** (on until Jan 7, 2027, then off automatically) — night-sky hero with click-to-launch fireworks, a 2027 countdown and a midnight finale; snow that settles on cards, buttons and the letters of the name (sweep it off with the cursor or a finger); fairy-light nav; gift-wrapped extra projects. A corner switch turns it off, and it stays calm for reduced-motion visitors. `?festive=on|off` forces it, `?finale=1` replays the finale.
 
 ## Tech Stack
 
@@ -59,6 +60,7 @@ portfolio/
 │   │   ├── WorkSection.jsx             # featured + open source + project grid
 │   │   └── ContactSection.jsx          # contact links
 │   ├── data/projects.js                # featured, open source, and grid project data
+│   ├── festive/                        # seasonal festive mode (lazy-loaded)
 │   ├── reactbits/                      # React Bits components (adapted to theme)
 │   ├── index.css                       # fonts, tokens, globals
 │   └── main.jsx

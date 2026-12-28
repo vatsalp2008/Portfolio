@@ -1,0 +1,55 @@
+/* Festive-mode keyframes and small helpers. Loaded only with festive modules. */
+
+@keyframes festive-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50%      { opacity: 1;    transform: scale(1); }
+}
+
+@keyframes festive-bulb {
+  0%, 100% { opacity: 0.55; }
+  45%      { opacity: 1; }
+  60%      { opacity: 0.8; }
+}
+
+@keyframes festive-moon-glow {
+  0%, 100% { box-shadow: 0 0 50px 14px rgba(246, 235, 214, 0.18); }
+  50%      { box-shadow: 0 0 70px 22px rgba(246, 235, 214, 0.28); }
+}
+
+.festive-star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fbf3e4;
+  animation: festive-twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.festive-bulb {
+  animation: festive-bulb var(--dur, 2.4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.festive-moon {
+  animation: festive-moon-glow 6s ease-in-out infinite;
+}
+
+/* Fireworks finale: the hero text fades back so the sparks can spell "2027". */
+section > .z-10 {
+  transition: opacity 0.8s ease;
+}
+section.festive-finale > .z-10 {
+  opacity: 0.06;
+}
+
+/* The fairy lights replace the nav's active dot while festive mode is on. */
+.pill-nav--festive .pill.is-active::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-star,
+  .festive-bulb,
+  .festive-moon {
+    animation: none !important;
+  }
+}

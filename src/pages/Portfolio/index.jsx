@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import HeroSection from "../../components/portfolio/HeroSection";
 import MarqueeSection from "../../components/portfolio/MarqueeSection";
 import WorkSection from "../../components/portfolio/WorkSection";
@@ -7,6 +7,11 @@ import SkillsSection from "../../components/portfolio/SkillsSection";
 import ContactSection from "../../components/portfolio/ContactSection";
 import PillNav from "../../reactbits/PillNav";
 import ShinyText from "../../reactbits/ShinyText";
+import { FestiveProvider, useFestive } from "../../festive/useFestive";
+import FestiveToggle from "../../festive/FestiveToggle";
+
+// Loaded only while festive mode is on (until Jan 7, 2027).
+const SnowLayer = lazy(() => import("../../festive/SnowLayer"));
 
 // "VP" monogram used as the PillNav logo.
 const logo =
@@ -75,12 +80,15 @@ function useActiveSection(ids) {
 // Kept separate so scroll updates re-render only the nav, not the page.
 function Nav() {
   const active = useActiveSection(SECTION_IDS);
+  const { enabled, reducedMotion } = useFestive();
   return (
     <PillNav
       logo={logo}
       logoAlt="Vatsal Patel"
       items={navItems}
       activeHref={`#${active}`}
+      festive={enabled}
+      reducedMotion={reducedMotion}
       baseColor="#FFFFFF"
       pillColor="transparent"
       pillTextColor="#111111"
@@ -89,8 +97,20 @@ function Nav() {
   );
 }
 
+// Snowfall that settles on cards; skipped for reduced-motion visitors.
+function Snow() {
+  const { enabled, reducedMotion } = useFestive();
+  if (!enabled || reducedMotion) return null;
+  return (
+    <Suspense fallback={null}>
+      <SnowLayer />
+    </Suspense>
+  );
+}
+
 export default function Portfolio() {
   return (
+    <FestiveProvider>
     <div className="bg-cream text-[#111111] min-h-screen">
 
       {/* ── NAV ── */}
@@ -135,6 +155,9 @@ export default function Portfolio() {
         </footer>
       </div>
 
+      <Snow />
+      <FestiveToggle />
     </div>
+    </FestiveProvider>
   );
 }
