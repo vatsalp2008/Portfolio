@@ -46,10 +46,58 @@ section.festive-finale > .z-10 {
   display: none;
 }
 
+/* Santa hat (see SantaHatArt): a gentle sway, and a wiggle on hover/tap.
+   The cone pivots around the middle of its fur brim. */
+@keyframes santa-hat-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-5deg); }
+}
+@keyframes santa-hat-wiggle {
+  0%   { transform: rotate(0deg); }
+  15%  { transform: rotate(-16deg); }
+  32%  { transform: rotate(12deg); }
+  50%  { transform: rotate(-8deg); }
+  68%  { transform: rotate(5deg); }
+  84%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+.santa-hat-sway,
+.santa-hat-wiggle {
+  transform-box: view-box;
+  transform-origin: 30px 42px;
+}
+.santa-hat-sway {
+  animation: santa-hat-sway 3.6s ease-in-out infinite;
+}
+.santa-hat-wiggle {
+  animation: santa-hat-wiggle 0.9s ease-out 1, santa-hat-sway 3.6s ease-in-out 0.9s infinite;
+}
+
+/* Big hat on the hero "V": drops on with a bounce, and fades with the hero
+   text during the fireworks finale. */
+@keyframes hero-hat-drop {
+  0%   { transform: translateY(-140%) rotate(-25deg); opacity: 0; }
+  55%  { transform: translateY(6%) rotate(4deg); opacity: 1; }
+  75%  { transform: translateY(-4%) rotate(-2deg); }
+  100% { transform: translateY(0) rotate(0); opacity: 1; }
+}
+.hero-hat-drop {
+  animation: hero-hat-drop 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.hero-hat {
+  transition: opacity 0.8s ease;
+}
+section.festive-finale .hero-hat {
+  opacity: 0.06;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-hat-drop,
   .festive-star,
   .festive-bulb,
-  .festive-moon {
+  .festive-moon,
+  .santa-hat-sway,
+  .santa-hat-wiggle {
     animation: none !important;
   }
 }

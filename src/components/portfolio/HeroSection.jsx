@@ -126,7 +126,9 @@ export default function HeroSection() {
       )}
 
       {/* ── CONTENT ── */}
-      <div className="relative z-10 flex flex-col items-center gap-6 pb-10">
+      {/* Festive: top padding keeps the countdown clear of the nav on short
+          screens, and bottom padding keeps the buttons clear of the scroll cue. */}
+      <div className={`relative z-10 flex flex-col items-center gap-6 ${festive ? "pt-16 pb-24" : "pb-10"}`}>
 
         {/* festive slot (e.g. the New Year countdown) */}
         <div ref={slotRef} className="empty:hidden -mb-2" />
@@ -154,9 +156,10 @@ export default function HeroSection() {
         </div>
 
         {/* giant name */}
+        {/* Festive: extra room above the name for the Santa hat on the V. */}
         <h1
-          className="font-archivo font-extrabold leading-[0.95] tracking-[-0.02em]"
-          style={{ fontSize: festive ? "clamp(64px, 12vw, 172px)" : "clamp(64px, 13vw, 184px)" }}
+          className={`font-archivo font-extrabold leading-[0.95] tracking-[-0.02em] ${festive ? "mt-8 md:mt-[72px]" : ""}`}
+          style={{ fontSize: festive ? "clamp(64px, 11vw, 156px)" : "clamp(64px, 13vw, 184px)" }}
         >
           <span className="block" data-snow-surface="text">
             <SplitText

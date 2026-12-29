@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import WinterBackdrop from "../WinterBackdrop";
+import HeroHat from "./HeroHat";
 import { FESTIVE_UNTIL, NEW_YEAR, queryParam } from "../useFestive";
 import "../festive.css";
 
@@ -349,6 +350,9 @@ export default function FireworksHero({ sectionRef, slotRef, reducedMotion }) {
       <WinterBackdrop>
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
       </WinterBackdrop>
+
+      {/* A big Santa hat worn by the "V" of the name */}
+      <HeroHat sectionRef={sectionRef} reducedMotion={reducedMotion} />
 
       {/* Countdown, in the hero column just above the badge */}
       {slot && createPortal(
